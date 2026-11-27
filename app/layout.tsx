@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Jeremy Wijaya - Full-Stack Developer & AI Enthusiast",
     description:
-      "Explore my portfolio: projects, skills, and resume in an interactive pixel-art room.",
+      "I ship AI to the web: projects, methods, and experience, laid out like a research paper.",
     type: "website",
     url: "/",
     siteName: "Jeremy Wijaya",
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: "Jeremy Wijaya - Full-Stack Developer & AI Enthusiast",
     description:
-      "Explore my portfolio: projects, skills, and resume in an interactive pixel-art room.",
+      "I ship AI to the web: projects, methods, and experience, laid out like a research paper.",
   },
 };
 

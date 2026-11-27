@@ -1,20 +1,18 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, IBM_Plex_Sans, Pixelify_Sans, Press_Start_2P } from "next/font/google";
-import PixelRoom from "./room/pixel-room";
+import { Caveat, JetBrains_Mono, Newsreader } from "next/font/google";
+import PaperHome from "./paper/paper-home";
 
-// Pixel display face for titles and UI, a plain sans for reading, mono for labels.
-const display = Pixelify_Sans({ subsets: ["latin"], variable: "--font-display" });
-const body = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-body" });
-// Pixelify's digits blur together (3/5/8); this arcade face keeps numbers legible.
-const numbers = Press_Start_2P({ subsets: ["latin"], weight: "400", variable: "--font-numbers" });
-const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono" });
+// Book serif for reading, mono for journal labels, handwriting for the red-pen notes.
+const serif = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], variable: "--font-serif" });
+const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono" });
+const hand = Caveat({ subsets: ["latin"], weight: ["500", "700"], variable: "--font-hand" });
 
 export const metadata: Metadata = {
-  title: "Jeremy Wijaya · Full-Stack Developer & AI Enthusiast Portfolio",
+  title: "Jeremy Wijaya · Full-Stack Developer & AI Enthusiast",
   description:
-    "Portfolio of Jeremy Wijaya, a full-stack developer and AI enthusiast. Explore projects, skills, and resume in an interactive pixel-art room.",
+    "Jeremy Wijaya builds AI into web products people use: projects, skills, and experience of a full-stack developer and BCA frontend intern.",
 };
 
-export default function RoomPage() {
-  return <PixelRoom fontClass={`${display.variable} ${body.variable} ${mono.variable} ${numbers.variable}`} />;
+export default function HomePage() {
+  return <PaperHome fontClass={`${serif.variable} ${mono.variable} ${hand.variable}`} />;
 }

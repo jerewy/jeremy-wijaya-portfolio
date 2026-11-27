@@ -3,19 +3,18 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 // Link preview card (LinkedIn, WhatsApp, X, Slack...). These platforms reject SVG,
-// so Next renders this to a PNG at build time.
+// so Next renders this to a PNG at build time. Styled like the paper homepage.
 
 export const alt = "Jeremy Wijaya - Full-Stack Developer & AI Enthusiast portfolio";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const WALL = "#3d2f52";
-const STRIPE = "#43345a";
-const FLOOR = "#7a4b30";
-const INK = "#1d1626";
-const ACCENT = "#ffcc4d";
-const PAPER = "#f7f0de";
-const STRIPE_COUNT = 19;
+const DESK = "#e6dfcf";
+const PAPER = "#f4f0e6";
+const INK = "#1c1a17";
+const FAINT = "#6b655a";
+const RED = "#b3361d";
+const MARKER = "#f6dc6a";
 
 export default async function OpengraphImage() {
   const photo = await readFile(join(process.cwd(), "public", "pasfoto_jere.jpeg"));
@@ -23,60 +22,53 @@ export default async function OpengraphImage() {
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", position: "relative", background: WALL }}>
-        {/* Room backdrop: striped wall and a wooden floor, like the site. */}
-        {Array.from({ length: STRIPE_COUNT }, (_, i) => (
-          <div
-            key={i}
-            style={{ position: "absolute", top: 0, left: i * 64 + 32, width: 16, height: 470, background: STRIPE }}
-          />
-        ))}
-        <div style={{ position: "absolute", left: 0, right: 0, top: 470, height: 14, background: "#2a2038" }} />
-        <div style={{ position: "absolute", left: 0, right: 0, top: 484, bottom: 0, background: FLOOR }} />
-
+      <div style={{ width: "100%", height: "100%", display: "flex", padding: 36, background: DESK }}>
         <div
           style={{
-            position: "absolute",
-            left: 90,
-            right: 90,
-            top: 95,
-            bottom: 95,
+            flex: 1,
             display: "flex",
-            alignItems: "center",
-            gap: 48,
-            padding: "0 56px",
-            background: INK,
-            border: `8px solid ${ACCENT}`,
+            flexDirection: "column",
+            padding: "40px 64px",
+            background: PAPER,
+            color: INK,
+            boxShadow: "0 8px 24px rgba(0,0,0,0.12)",
           }}
         >
-          <div style={{ display: "flex", padding: 10, background: "#d9b44a" }}>
-            {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse needs a plain img */}
-            <img src={photoSrc} alt="" width={250} height={250} style={{ objectFit: "cover" }} />
+          {/* Masthead, like the top of the homepage. */}
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              paddingBottom: 14,
+              borderBottom: `2px solid ${INK}`,
+              fontSize: 22,
+              letterSpacing: 3,
+            }}
+          >
+            <span>PROCEEDINGS OF JEREMY WIJAYA</span>
+            {/* A drawn dot: the default OG font has no "●" glyph. */}
+            <div style={{ display: "flex", alignItems: "center", color: RED }}>
+              <div style={{ width: 12, height: 12, borderRadius: 6, marginRight: 12, background: RED }} />
+              NOW: FRONTEND INTERN AT BCA
+            </div>
           </div>
-          <div style={{ display: "flex", flexDirection: "column" }}>
-            <div
-              style={{
-                display: "flex",
-                alignSelf: "flex-start",
-                padding: "4px 14px",
-                background: ACCENT,
-                color: INK,
-                fontSize: 24,
-                fontWeight: 700,
-                letterSpacing: 4,
-              }}
-            >
-              PORTFOLIO
+
+          <div style={{ flex: 1, display: "flex", alignItems: "center", gap: 56 }}>
+            <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
+              <div style={{ display: "flex", fontSize: 104, fontWeight: 700, lineHeight: 1.05 }}>
+                I ship&nbsp;<span style={{ color: RED, fontStyle: "italic" }}>AI</span>
+              </div>
+              <div style={{ display: "flex", fontSize: 104, fontWeight: 700, lineHeight: 1.05 }}>to the web.</div>
+              <div style={{ display: "flex", marginTop: 28 }}>
+                <div style={{ display: "flex", background: MARKER, padding: "0 10px", fontSize: 36 }}>Jeremy Wijaya</div>
+              </div>
+              <div style={{ display: "flex", marginTop: 10, fontSize: 30, color: FAINT }}>
+                Full-Stack Developer · AI Enthusiast
+              </div>
             </div>
-            <div style={{ display: "flex", marginTop: 14, fontSize: 76, fontWeight: 700, color: PAPER }}>
-              Jeremy Wijaya
-            </div>
-            <div style={{ display: "flex", marginTop: 6, fontSize: 34, color: "#c9bce0" }}>
-              Full-Stack Developer · AI Enthusiast
-            </div>
-            <div style={{ display: "flex", alignItems: "center", marginTop: 26, fontSize: 26, color: "#8fe3a4" }}>
-              <div style={{ width: 16, height: 16, marginRight: 12, background: "#3fa65a" }} />
-              Frontend Developer Intern at BCA
+            <div style={{ display: "flex", padding: 8, background: "#fff", border: `1px solid ${FAINT}` }}>
+              {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse needs a plain img */}
+              <img src={photoSrc} alt="" width={230} height={230} style={{ objectFit: "cover" }} />
             </div>
           </div>
         </div>
