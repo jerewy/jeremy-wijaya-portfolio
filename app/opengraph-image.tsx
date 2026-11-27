@@ -1,5 +1,3 @@
-import { readFile } from "node:fs/promises";
-import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 // Link preview card (LinkedIn, WhatsApp, X, Slack...). These platforms reject SVG,
@@ -16,10 +14,7 @@ const FAINT = "#6b655a";
 const RED = "#b3361d";
 const MARKER = "#f6dc6a";
 
-export default async function OpengraphImage() {
-  const photo = await readFile(join(process.cwd(), "public", "pasfoto_jere.jpeg"));
-  const photoSrc = `data:image/jpeg;base64,${photo.toString("base64")}`;
-
+export default function OpengraphImage() {
   return new ImageResponse(
     (
       <div style={{ width: "100%", height: "100%", display: "flex", padding: 36, background: DESK }}>
@@ -55,20 +50,16 @@ export default async function OpengraphImage() {
 
           <div style={{ flex: 1, display: "flex", alignItems: "center", gap: 56 }}>
             <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
-              <div style={{ display: "flex", fontSize: 104, fontWeight: 700, lineHeight: 1.05 }}>
+              <div style={{ display: "flex", fontSize: 124, fontWeight: 700, lineHeight: 1.05 }}>
                 I ship&nbsp;<span style={{ color: RED, fontStyle: "italic" }}>AI</span>
               </div>
-              <div style={{ display: "flex", fontSize: 104, fontWeight: 700, lineHeight: 1.05 }}>to the web.</div>
+              <div style={{ display: "flex", fontSize: 124, fontWeight: 700, lineHeight: 1.05 }}>to the web.</div>
               <div style={{ display: "flex", marginTop: 28 }}>
                 <div style={{ display: "flex", background: MARKER, padding: "0 10px", fontSize: 36 }}>Jeremy Wijaya</div>
               </div>
               <div style={{ display: "flex", marginTop: 10, fontSize: 30, color: FAINT }}>
                 Full-Stack Developer · AI Enthusiast
               </div>
-            </div>
-            <div style={{ display: "flex", padding: 8, background: "#fff", border: `1px solid ${FAINT}` }}>
-              {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse needs a plain img */}
-              <img src={photoSrc} alt="" width={230} height={230} style={{ objectFit: "cover" }} />
             </div>
           </div>
         </div>

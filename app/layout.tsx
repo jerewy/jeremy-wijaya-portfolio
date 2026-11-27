@@ -47,6 +47,8 @@ export const metadata: Metadata = {
   },
 };
 
+const THEME_SCRIPT = `try{var t=localStorage.getItem("theme");document.documentElement.classList.add(t==="light"?"light":"dark")}catch(e){document.documentElement.classList.add("dark")}`;
+
 export default function RootLayout({
   children,
 }: {
@@ -54,6 +56,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="scroll-smooth scroll-pt-20" suppressHydrationWarning>
+      <head>
+        {/* Applies the saved theme (default dark, same as ThemeProvider) before paint, so pages don't flash light. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body className={`${inter.className} antialiased`}>
         <ThemeProvider>
           {children}

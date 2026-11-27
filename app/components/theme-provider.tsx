@@ -41,10 +41,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     setTheme((prev) => (prev === "light" ? "dark" : "light"));
   };
 
-  if (!mounted) {
-    return null;
-  }
-
+  // Always render children so the server sends real page content. The inline
+  // script in app/layout.tsx sets the html theme class before first paint.
   return (
     <ThemeContext.Provider value={{ theme, setTheme, toggleTheme }}>
       {children}
