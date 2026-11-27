@@ -9,6 +9,15 @@ export const headlineStats = [
   { value: "1", label: "paper accepted, ICoDiT 2026" },
 ];
 
+// Which part of each screenshot stays visible when the figure frame crops it.
+// The screenshots are much wider than the frames, so a fixed "left top" cut off
+// Jernih's headline and GlucoGuard's main form.
+export const shotFocus: Record<string, string> = {
+  jernih: "36% center",
+  glucoguard: "right top",
+  codejoin: "left top",
+};
+
 export type Role = {
   label: string;
   org: string;

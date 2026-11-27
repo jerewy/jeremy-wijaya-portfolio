@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import styles from "./paper.module.css";
 import CareerTimeline from "./career-timeline";
-import { citation, headlineStats } from "./paper-data";
+import { citation, headlineStats, shotFocus } from "./paper-data";
 import { roomProjects, skillGroups } from "../room/room-data";
 import { contacts, CV_PATH } from "../xp/data";
 
@@ -126,7 +126,13 @@ export default function PaperHome({ fontClass }: { fontClass: string }) {
               className={`${styles.fig} ${i === 0 ? styles.lead : ""} ${activeMatches.includes(p) ? styles.match : ""}`}
             >
               <div className={styles.shot}>
-                <Image src={p.image} alt={`${p.name} screenshot`} fill sizes="(max-width: 820px) 100vw, 560px" />
+                <Image
+                  src={p.image}
+                  alt={`${p.name} screenshot`}
+                  fill
+                  sizes="(max-width: 820px) 100vw, 560px"
+                  style={{ objectPosition: shotFocus[p.id] ?? "left top" }}
+                />
                 <span className={`${styles.badge} ${styles.mono} ${p.status === "Live" ? styles.badgeLive : styles.badgeWip}`}>
                   {p.status}
                 </span>
